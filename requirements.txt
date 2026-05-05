@@ -1,0 +1,24 @@
+# Backend
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+pydantic
+pydantic-settings
+python-dotenv
+requests
+python-socketio
+geopy
+
+# Machine Learning
+pandas
+numpy
+scikit-learn
+xgboost
+joblib
+
+# Computer Vision
+opencv-python
+ultralytics
+rfdetr
+pyzbar

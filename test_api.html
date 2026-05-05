@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test - Smart Inventory AI</title>
+    <style>
+        body {
+            font-family: monospace;
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #3b82f6;
+        }
+
+        .endpoint {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #2563eb;
+        }
+
+        .result {
+            background: #0f172a;
+            border: 1px solid #334155;
+            padding: 10px;
+            margin-top: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+
+        .success {
+            color: #10b981;
+        }
+
+        .error {
+            color: #ef4444;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🚀 Smart Inventory AI - API Test Dashboard</h1>
+
+    <div class="endpoint">
+        <h3>GET /api/v1/inventory/summary</h3>
+        <button onclick="testAPI('/api/v1/inventory/summary', 'inventory-result')">Test Inventory Summary</button>
+        <div id="inventory-result" class="result"></div>
+    </div>
+
+    <div class="endpoint">
+        <h3>GET /api/v1/inbound/vehicle/live</h3>
+        <button onclick="testAPI('/api/v1/inbound/vehicle/live', 'vehicles-result')">Test Live Vehicles</button>
+        <div id="vehicles-result" class="result"></div>
+    </div>
+
+    <div class="endpoint">
+        <h3>GET /api/v1/wms/locations</h3>
+        <button onclick="testAPI('/api/v1/wms/locations', 'locations-result')">Test Locations</button>
+        <div id="locations-result" class="result"></div>
+    </div>
+
+    <div class="endpoint">
+        <h3>GET /api/v1/products</h3>
+        <button onclick="testAPI('/api/v1/products', 'products-result')">Test Products</button>
+        <div id="products-result" class="result"></div>
+    </div>
+
+    <script>
+        async function testAPI(endpoint, resultId) {
+            const resultDiv = document.getElementById(resultId);
+            resultDiv.innerHTML = 'Loading...';
+
+            try {
+                const response = await fetch(`http://localhost:8000${endpoint}`);
+                const data = await response.json();
+
+                resultDiv.innerHTML = `<span class="success">✓ Success (${response.status})</span>\n\n${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                resultDiv.innerHTML = `<span class="error">✗ Error</span>\n\n${error.message}`;
+            }
+        }
+    </script>
+</body>
+
+</html>

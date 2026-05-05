@@ -1,0 +1,43 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Distribution / build
+build/
+dist/
+*.egg-info/
+
+# Test and tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local databases and runtime outputs
+*.db
+*.sqlite
+*.sqlite3
+recordings/
+threat_screenshots/
+
+# Large model/checkpoint binaries
+*.pth
+*.ckpt
+*.onnx
+
+# Optional: keep small model file if needed
+!cv_engine/yolov8n.pt
+!yolov8n.pt
