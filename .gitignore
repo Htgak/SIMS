@@ -41,3 +41,7 @@ threat_screenshots/
 # Optional: keep small model file if needed
 !cv_engine/yolov8n.pt
 !yolov8n.pt
+
+# Environment files
+.env
+*.env
